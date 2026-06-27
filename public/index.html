@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IP Kamera Replay Sistemi - Canlı görüntü ve replay kontrol paneli">
+  <title>🎬 Camera Replay System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header id="top-bar">
+    <div class="top-bar-left">
+      <div class="logo-icon">🎬</div>
+      <h1>REPLAY SYSTEM</h1>
+    </div>
+    <div class="top-bar-center">
+      <div id="server-time" class="mono">--:--:--</div>
+    </div>
+    <div class="top-bar-right">
+      <div id="mediamtx-status" class="status-pill status-offline">
+        <span class="status-dot"></span>
+        <span class="status-text">MediaMTX</span>
+      </div>
+      <button id="btn-settings" class="icon-btn" title="Ayarlar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Camera Grid -->
+    <section id="camera-grid">
+      <div class="camera-card" data-cam="cam1" id="camera-card-cam1">
+        <div class="camera-header">
+          <div class="camera-info">
+            <span class="camera-led" id="led-cam1"></span>
+            <span class="camera-name" id="name-cam1">Kamera 1</span>
+          </div>
+          <div class="camera-meta">
+            <span class="segment-count mono" id="segments-cam1">0 seg</span>
+          </div>
+        </div>
+        <div class="camera-viewport" id="viewport-cam1">
+          <img id="video-cam1" >
+          <div class="camera-overlay" id="overlay-cam1">
+            <div class="overlay-text">Kamera bağlı değil</div>
+            <div class="overlay-subtext">Ayarlardan kamera bilgilerini girin</div>
+          </div>
+        </div>
+        <div class="camera-actions">
+          <button class="replay-btn" data-cam="cam1" id="replay-btn-cam1" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            REPLAY
+          </button>
+        </div>
+      </div>
+
+      <div class="camera-card" data-cam="cam2" id="camera-card-cam2">
+        <div class="camera-header">
+          <div class="camera-info">
+            <span class="camera-led" id="led-cam2"></span>
+            <span class="camera-name" id="name-cam2">Kamera 2</span>
+          </div>
+          <div class="camera-meta">
+            <span class="segment-count mono" id="segments-cam2">0 seg</span>
+          </div>
+        </div>
+        <div class="camera-viewport" id="viewport-cam2">
+          <img id="video-cam2" >
+          <div class="camera-overlay" id="overlay-cam2">
+            <div class="overlay-text">Kamera bağlı değil</div>
+            <div class="overlay-subtext">Ayarlardan kamera bilgilerini girin</div>
+          </div>
+        </div>
+        <div class="camera-actions">
+          <button class="replay-btn" data-cam="cam2" id="replay-btn-cam2" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            REPLAY
+          </button>
+        </div>
+      </div>
+
+      <div class="camera-card" data-cam="cam3" id="camera-card-cam3">
+        <div class="camera-header">
+          <div class="camera-info">
+            <span class="camera-led" id="led-cam3"></span>
+            <span class="camera-name" id="name-cam3">Kamera 3</span>
+          </div>
+          <div class="camera-meta">
+            <span class="segment-count mono" id="segments-cam3">0 seg</span>
+          </div>
+        </div>
+        <div class="camera-viewport" id="viewport-cam3">
+          <img id="video-cam3" >
+          <div class="camera-overlay" id="overlay-cam3">
+            <div class="overlay-text">Kamera bağlı değil</div>
+            <div class="overlay-subtext">Ayarlardan kamera bilgilerini girin</div>
+          </div>
+        </div>
+        <div class="camera-actions">
+          <button class="replay-btn" data-cam="cam3" id="replay-btn-cam3" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            REPLAY
+          </button>
+        </div>
+      </div>
+
+      <div class="camera-card" data-cam="cam4" id="camera-card-cam4">
+        <div class="camera-header">
+          <div class="camera-info">
+            <span class="camera-led" id="led-cam4"></span>
+            <span class="camera-name" id="name-cam4">Kamera 4</span>
+          </div>
+          <div class="camera-meta">
+            <span class="segment-count mono" id="segments-cam4">0 seg</span>
+          </div>
+        </div>
+        <div class="camera-viewport" id="viewport-cam4">
+          <img id="video-cam4" >
+          <div class="camera-overlay" id="overlay-cam4">
+            <div class="overlay-text">Kamera bağlı değil</div>
+            <div class="overlay-subtext">Ayarlardan kamera bilgilerini girin</div>
+          </div>
+        </div>
+        <div class="camera-actions">
+          <button class="replay-btn" data-cam="cam4" id="replay-btn-cam4" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            REPLAY
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Replay Control Bar -->
+    <section id="replay-bar">
+      <div class="replay-bar-left">
+        <h2 class="replay-title">REPLAY KONTROL</h2>
+      </div>
+      <div class="replay-bar-center">
+        <div class="duration-selector">
+          <label>Süre:</label>
+          <div class="duration-buttons">
+            <button class="dur-btn" data-dur="5">5s</button>
+            <button class="dur-btn active" data-dur="10">10s</button>
+            <button class="dur-btn" data-dur="15">15s</button>
+            <button class="dur-btn" data-dur="30">30s</button>
+            <button class="dur-btn" data-dur="60">60s</button>
+          </div>
+        </div>
+      </div>
+      <div class="replay-bar-right">
+        <div id="replay-status-display" class="replay-idle">
+          <span class="replay-status-icon">⏸️</span>
+          <span class="replay-status-text">Hazır</span>
+        </div>
+        <button id="btn-stop-replay" class="stop-btn" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="6" width="12" height="12" rx="1"/>
+          </svg>
+          DURDUR
+        </button>
+      </div>
+    </section>
+
+    <!-- RTSP Output Info -->
+    <section id="rtsp-info-bar">
+      <div class="rtsp-label">📺 OBS RTSP Adresi:</div>
+      <div class="rtsp-url mono" id="rtsp-url-display">Yükleniyor...</div>
+      <button class="copy-btn" id="btn-copy-rtsp" title="Kopyala">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+      </button>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>⚙️ Kamera Ayarları</h2>
+        <button class="modal-close" id="btn-close-settings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-grid" id="camera-settings-grid">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div class="settings-section">
+          <h3>Genel Ayarlar</h3>
+          <div class="settings-row">
+            <label>Buffer Süresi (saniye):</label>
+            <input type="number" id="setting-buffer-duration" class="setting-input" min="60" max="1800" value="300">
+            <span class="setting-hint">Varsayılan: 300s (5 dk)</span>
+          </div>
+          <div class="settings-row">
+            <label>Segment Süresi (saniye):</label>
+            <input type="number" id="setting-segment-duration" class="setting-input" min="2" max="30" value="5">
+            <span class="setting-hint">Varsayılan: 5s</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btn-cancel-settings">İptal</button>
+        <button class="btn-primary" id="btn-save-settings">💾 Kaydet ve Başlat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast-container"></div>
+
+  <!-- MJPEG streams loaded directly as img src -->
+  <script src="app.js"></script>
+</body>
+</html>

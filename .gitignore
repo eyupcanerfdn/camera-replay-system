@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Tools (downloaded per machine)
+tools/ffmpeg.exe
+tools/ffprobe.exe
+tools/mediamtx.exe
+tools/mediamtx.yml
+tools/LICENSE
+
+# Runtime data
+buffer/
+replays/
+saved_replays/
+hls/
+mediamtx-custom.yml
+
+# OS files
+Thumbs.db
+.DS_Store

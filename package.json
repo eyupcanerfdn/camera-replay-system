@@ -1,0 +1,14 @@
+{
+  "name": "camera-replay-system",
+  "version": "1.0.0",
+  "description": "IP Camera Replay System - Web tabanlı kamera replay ve RTSP streaming",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "ws": "^8.18.0"
+  }
+}

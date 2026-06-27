@@ -1,0 +1,42 @@
+{
+  "cameras": [
+    {
+      "id": "cam1",
+      "name": "Kamera 1",
+      "rtspUrl": "rtsp://192.168.2.10:554/Streaming/Channels/101",
+      "username": "admin",
+      "password": "Esnet2606",
+      "enabled": true
+    },
+    {
+      "id": "cam2",
+      "name": "Kamera 2",
+      "rtspUrl": "rtsp://192.168.2.11:554/Streaming/Channels/101",
+      "username": "admin",
+      "password": "Esnet2606",
+      "enabled": true
+    },
+    {
+      "id": "cam3",
+      "name": "Kamera 3",
+      "rtspUrl": "rtsp://192.168.2.12:554/Streaming/Channels/101",
+      "username": "admin",
+      "password": "Esnet2606",
+      "enabled": true
+    },
+    {
+      "id": "cam4",
+      "name": "Kamera 4",
+      "rtspUrl": "rtsp://192.168.2.13:554/Streaming/Channels/101",
+      "username": "admin",
+      "password": "Esnet2606",
+      "enabled": true
+    }
+  ],
+  "bufferDurationSeconds": 300,
+  "segmentDurationSeconds": 5,
+  "defaultReplayDuration": 15,
+  "serverPort": 3000,
+  "mediamtxRtspPort": 8554,
+  "replayStreamName": "replay"
+}
